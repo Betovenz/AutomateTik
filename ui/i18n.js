@@ -40,8 +40,39 @@
     'ยังไม่มีงานในคิว': 'No jobs in queue',
     'ลองใหม่ที่ไม่สำเร็จ': 'Retry Failed',
     'ล้างคิว': 'Clear Queue',
+    'ใส่ API key ไว้ให้ AI คิดแคปชั่นและแฮชแท็กตอนโพสต์ — ใช้ร่วมกันทุกช่อง TikTok': 'Add an API key for AI caption & hashtag generation across all TikTok channels',
+    'ให้ AI คิดแคปชั่นและแฮชแท็ก': 'AI Caption & Hashtag Generator',
+    'เปิดใช้งาน — ตอนกด "Add to Tiktok" จะเอาชื่อสินค้าไปให้ AI คิดแคปชั่น + แฮชแท็กขายของ แล้วแสดงบนการ์ดคิว': 'Enabled — Clicking "Add to Tiktok" generates a sales caption + hashtags from the product name',
+    'ปิดอยู่ = ใช้ชื่อสินค้าเป็นแคปชั่น เหมือนหน้า All Channels': 'Disabled = Uses product name directly as caption',
+    'ผู้ให้บริการที่ใช้': 'Active Provider',
+    'ยังไม่ได้ตั้งค่า': 'Not Configured',
+    'ลบคีย์': 'Remove Key',
+    'ทดสอบ API': 'Test API',
+    'บันทึก': 'Save',
+    'อุปกรณ์ที่ยังไม่ได้ผูกเป็น Device Channel': 'Unbound Devices',
+    'เลือก ลบ และตรวจสถานะวิดีโอในโฟลเดอร์': 'Select, delete, and inspect videos in folder',
+    'วิดีโอที่ลงเสร็จแล้วในโฟลเดอร์ Bin': 'Posted Videos in Bin Folder',
+    'ลบถาวร': 'Delete Permanently',
+    'แสดงเฉพาะโฟลเดอร์ที่เลือก': 'Show selected folder only',
+    'ติดตามการโอนวิดีโอ การโพสต์ และ error ล่าสุด': 'Monitor video transfers, posts, and recent errors',
+    'เปิด': 'Open',
+    'ตั้งชื่อ channel สำหรับ UDID ที่เลือก': 'Set channel name for selected UDID',
+    'ใส่ path โฟลเดอร์วิดีโอ ระบบจะ scan จาก path นี้โดยตรง': 'Enter video folder path to scan directly',
+    'ยืนยันการลบ': 'Confirm Deletion',
+    'วิดีโอจะถูกลบออกจากโฟลเดอร์จริง': 'Videos will be permanently deleted from disk',
+    'ยกเลิก': 'Cancel',
+    'เลือกการตั้งเวลา': 'Schedule Scope',
+    'ใช้เวลาที่กรอกไว้กับทุก Channel หรือเฉพาะ Channel ปัจจุบัน': 'Apply the entered schedule to all channels or current channel only?',
+    'เฉพาะ Channel ปัจจุบัน': 'Current Channel Only',
+    'ทุก Channel': 'All Channels',
+  };
+  const PH = {
+    'ชื่อช่อง': 'Channel name',
+    'เว้น (นาที)': 'Interval (min)',
+    'เช่น ช่องที่ 1': 'e.g. Channel 1',
   };
   const origT = new WeakMap();
+  const origP = new WeakMap();
   let lang = localStorage.getItem(STORAGE_KEY) === 'th' ? 'th' : 'en';
   let applying = false;
 
@@ -59,6 +90,11 @@
         if (tr && lang === 'en' && DICT[tr]) n.nodeValue = raw.replace(tr, DICT[tr]);
         else if (lang === 'th') n.nodeValue = raw;
       }
+      root.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
+        if (!origP.has(el)) origP.set(el, el.getAttribute('placeholder') || '');
+        const raw = origP.get(el);
+        el.setAttribute('placeholder', lang === 'en' && PH[raw] ? PH[raw] : raw);
+      });
     } finally {
       applying = false;
     }

@@ -4359,8 +4359,8 @@ function readLibraryFolder() {
 const POSTWEB_AI_PROVIDERS = ["openai", "gemini", "openrouter"];
 const POSTWEB_AI_DEFAULT_MODELS = {
   openai: "gpt-4o-mini",
-  gemini: "gemini-2.0-flash",
-  openrouter: "openai/gpt-4o-mini",
+  gemini: "gemini-3.5-flash-lite",
+  openrouter: "google/gemini-3.5-flash-lite",
 };
 
 function readPostWebAiSettings() {

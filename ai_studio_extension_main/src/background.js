@@ -3891,9 +3891,13 @@ async function flowVideoRpcInPage(input) {
     const projectId = String(input?.projectId || "").trim();
     if (!mediaId) return { ok: false, error: "mediaId is required" };
     const sourcePath = projectId ? `/project/${encodeURIComponent(projectId)}` : "/";
-    const poll = await rpc("jwpduf", [null, null, [[mediaId]]], sourcePath);
-    if (!poll.ok) return poll;
-    const records = Array.isArray(poll.payload?.[2]) ? poll.payload[2] : [];
+    let poll = await rpc("iFxMud", [[mediaId], null, null, [1]], sourcePath);
+    let records = Array.isArray(poll.payload?.[0]) && Array.isArray(poll.payload[0][0]) ? poll.payload[0] : [];
+    if (!poll.ok || !records.length) {
+      poll = await rpc("jwpduf", [null, null, [[mediaId]]], sourcePath);
+      if (!poll.ok) return poll;
+      records = Array.isArray(poll.payload?.[2]) ? poll.payload[2] : [];
+    }
     const record = records.find((row) => Array.isArray(row) && row[0] === mediaId) || records[0];
     if (!Array.isArray(record)) return { ok: true, done: false, status: "UNKNOWN", raw: JSON.stringify(poll.payload).slice(0, 300) };
     const statusArr = Array.isArray(record?.[5]?.[8]) ? record[5][8] : null;

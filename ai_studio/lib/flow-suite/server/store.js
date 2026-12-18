@@ -26,8 +26,8 @@ function emptyDb() {
     version: 1,
     settings: {
       flowTier: "x20",
-      videoModel: "veo_3_1_r2v_lite",
-      imageModel: "NARWHAL",
+      videoModel: "veo_3_1_r2v_lite_low_priority",
+      imageModel: "BELUGA",
       aspect: "portrait",
       characterMode: "random",
       sceneMode: "independent",
@@ -66,6 +66,7 @@ function load() {
         veo_3_1_i2v_s_fast_portrait_ultra: "veo_3_1_r2v_lite",
       };
       if (legacyModelMap[db.settings.videoModel]) db.settings.videoModel = legacyModelMap[db.settings.videoModel];
+      if (db.settings.imageModel === "NARWHAL") db.settings.imageModel = "BELUGA";
       db.settings.sceneVideoPrompts = normalizeSceneVideoPrompts(db.settings.sceneVideoPrompts);
     } catch (err) {
       const backup = `${DB_PATH}.corrupt-${Date.now()}`;

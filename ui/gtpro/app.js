@@ -202,7 +202,7 @@ function mode(group, label, title, sub, provider, opts = {}) {
 const MODEL_DOT = "ยท ";
 // Flow image codenames are CONFIRMED from the generate response (modelNameType).
 const FLOW_IMAGE_MODELS = [
-  ["NARWHAL", MODEL_DOT + "Nano Banana 2"],
+  ["BELUGA", MODEL_DOT + "BELUGA (Nano Banana 2)"],
   ["GEM_PIX_2", MODEL_DOT + "Nano Banana Pro"],
 ];
 // Flow video codenames CONFIRMED from generate traffic (videoModelName). Only these
@@ -213,9 +213,9 @@ const FLOW_IMAGE_MODELS = [
 // see flowVideoModels()/effectiveFlowBucket(). The first entry of each list is that
 // tier's default (cheapest available). Mirrors VIDEO_MODEL_* in labs_generate.py and
 // Hub._flow_video_model on the server. [[flow-lite-tier-gated]]
-const FLOW_VID_LITE_LOW = "veo_3_1_i2v_lite_low_priority"; // Lite [Lower Priority] ยท x20 only
-const FLOW_VID_LITE = "veo_3_1_i2v_lite"; // Lite ยท all tiers
-const FLOW_VID_FAST = "veo_3_1_i2v_s_fast_portrait_ultra"; // Fast
+const FLOW_VID_LITE_LOW = "veo_3_1_r2v_lite_low_priority"; // Lite [Lower Priority] ยท x20 only
+const FLOW_VID_LITE = "veo_3_1_r2v_lite"; // Lite ยท all tiers
+const FLOW_VID_FAST = "veo_3_1_r2v_lite"; // Fast
 const FLOW_VIDEO_MODELS_BY_TIER = {
   x20: [
     [FLOW_VID_LITE_LOW, MODEL_DOT + "Lite (0 เครดิต)"],

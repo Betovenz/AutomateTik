@@ -80,10 +80,10 @@ def aspect_value(value):
 
 
 def image_model_value(value, labs_generate):
-    text = first_text(value, getattr(labs_generate, "DEFAULT_IMAGE_MODEL", "NARWHAL"))
+    text = first_text(value, getattr(labs_generate, "DEFAULT_IMAGE_MODEL", "BELUGA"))
     lower = text.lower()
-    if "nano" in lower or "banana" in lower:
-        return "NARWHAL"
+    if "nano" in lower or "banana" in lower or lower == "narwhal":
+        return "BELUGA"
     if "gem" in lower or "pix" in lower:
         return "GEM_PIX_2"
     return text
